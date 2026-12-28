@@ -1,27 +1,49 @@
-# Allow all crawlers, including AI assistants and search engines.
+# Everybody is welcome, the answer engines by name.
+# The same list as every syedsarib.com site (syedsarib-ecosystem, packages/seo, CRAWLERS).
+
 User-agent: *
 Allow: /
 
-# Explicitly welcome AI crawlers so this profile is discoverable in AI answers.
-User-agent: GPTBot
+User-agent: Googlebot
 Allow: /
 
-User-agent: ChatGPT-User
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: DuckDuckBot
 Allow: /
 
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: ClaudeBot
+User-agent: ChatGPT-User
 Allow: /
 
-User-agent: Claude-Web
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://resume.syedsarib.com/sitemap.xml

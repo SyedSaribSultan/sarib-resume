@@ -4,7 +4,7 @@
  *
  *   index.html  meta descriptions + JSON-LD Person   (transformIndexHtml)
  *   /resume.json  the data, for SaribLM on syedsarib.com and anything else
- *   /llms.txt     plain-text profile for LLM crawlers
+ *   /llms.txt     plain-text profile for LLM crawlers (also served as /llms-full.txt and /index.md)
  *
  * resume.pdf is rendered after the build by scripts/render-pdf.mjs.
  *
@@ -70,6 +70,8 @@ function jsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    // One id for this person on every syedsarib.com site, so search and answer engines read them as one body of work.
+    '@id': 'https://syedsarib.com/#person',
     name: profile.name,
     alternateName: 'Sarib',
     url: SITE_URL,
@@ -179,7 +181,7 @@ export function resumeArtifacts(): Plugin {
           res.setHeader('Content-Type', 'application/json; charset=utf-8');
           return res.end(JSON.stringify(resumeJson(), null, 2));
         }
-        if (req.url === '/llms.txt') {
+        if (req.url === '/llms.txt' || req.url === '/llms-full.txt' || req.url === '/index.md') {
           res.setHeader('Content-Type', 'text/plain; charset=utf-8');
           return res.end(llmsTxt());
         }
@@ -189,6 +191,9 @@ export function resumeArtifacts(): Plugin {
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'resume.json', source: JSON.stringify(resumeJson(), null, 2) + '\n' });
       this.emitFile({ type: 'asset', fileName: 'llms.txt', source: llmsTxt() });
+      // The site is one page, so the map, the full text and the Markdown copy of the page are the same words.
+      this.emitFile({ type: 'asset', fileName: 'llms-full.txt', source: llmsTxt() });
+      this.emitFile({ type: 'asset', fileName: 'index.md', source: llmsTxt() });
     },
   };
 }
